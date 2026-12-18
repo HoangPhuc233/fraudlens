@@ -1,0 +1,168 @@
+{
+  "rows": {
+    "train": 23852,
+    "val": 6803,
+    "test": 10217
+  },
+  "fraud_rate": {
+    "train": 0.0265805802448432,
+    "val": 0.03175069822137292,
+    "test": 0.03435450719389253
+  },
+  "results": [
+    {
+      "model": "rules",
+      "tp": 192,
+      "fp": 156,
+      "fn": 159,
+      "tn": 9710,
+      "threshold": 0.5,
+      "precision": 0.5517241379310345,
+      "recall": 0.5470085470085471,
+      "f1": 0.5493562231759657,
+      "fpr": 0.015811879181025744,
+      "alert_rate": 0.03406087892727806,
+      "pr_auc": 0.5180940694367869,
+      "roc_auc": 0.8955688562925538,
+      "batch_ms_per_1k": 0.49181755911173736,
+      "single_p50_ms": 6.167700001242338,
+      "single_p95_ms": 7.4806649987294795
+    },
+    {
+      "model": "logreg",
+      "tp": 232,
+      "fp": 9,
+      "fn": 119,
+      "tn": 9857,
+      "threshold": 0.9936212454977768,
+      "precision": 0.9626556016597511,
+      "recall": 0.6609686609686609,
+      "f1": 0.7837837837837838,
+      "fpr": 0.0009122237989053314,
+      "alert_rate": 0.023588137418028777,
+      "pr_auc": 0.8755299039142566,
+      "roc_auc": 0.9902571957102667,
+      "batch_ms_per_1k": 1.3260644023097743,
+      "single_p50_ms": 6.463949999670149,
+      "single_p95_ms": 8.34896999876946
+    },
+    {
+      "model": "gbm",
+      "tp": 262,
+      "fp": 31,
+      "fn": 89,
+      "tn": 9835,
+      "threshold": 0.677441597841867,
+      "precision": 0.89419795221843,
+      "recall": 0.7464387464387464,
+      "f1": 0.813664596273292,
+      "fpr": 0.003142104196229475,
+      "alert_rate": 0.028677694039346186,
+      "pr_auc": 0.8743135827514124,
+      "roc_auc": 0.9855811463352512,
+      "batch_ms_per_1k": 14.827023588222666,
+      "single_p50_ms": 8.526350000465754,
+      "single_p95_ms": 14.267010001640301
+    }
+  ],
+  "recall_by_pattern": [
+    {
+      "model": "rules",
+      "pattern": "account_takeover",
+      "n": 98,
+      "recall": 0.04081632653061224
+    },
+    {
+      "model": "rules",
+      "pattern": "bonus_abuse",
+      "n": 14,
+      "recall": 0.35714285714285715
+    },
+    {
+      "model": "rules",
+      "pattern": "device_farm",
+      "n": 90,
+      "recall": 0.6666666666666666
+    },
+    {
+      "model": "rules",
+      "pattern": "spoofer",
+      "n": 149,
+      "recall": 0.825503355704698
+    },
+    {
+      "model": "logreg",
+      "pattern": "account_takeover",
+      "n": 98,
+      "recall": 0.21428571428571427
+    },
+    {
+      "model": "logreg",
+      "pattern": "bonus_abuse",
+      "n": 14,
+      "recall": 0.7857142857142857
+    },
+    {
+      "model": "logreg",
+      "pattern": "device_farm",
+      "n": 90,
+      "recall": 0.9222222222222223
+    },
+    {
+      "model": "logreg",
+      "pattern": "spoofer",
+      "n": 149,
+      "recall": 0.785234899328859
+    },
+    {
+      "model": "gbm",
+      "pattern": "account_takeover",
+      "n": 98,
+      "recall": 0.29591836734693877
+    },
+    {
+      "model": "gbm",
+      "pattern": "bonus_abuse",
+      "n": 14,
+      "recall": 1.0
+    },
+    {
+      "model": "gbm",
+      "pattern": "device_farm",
+      "n": 90,
+      "recall": 0.9555555555555556
+    },
+    {
+      "model": "gbm",
+      "pattern": "spoofer",
+      "n": 149,
+      "recall": 0.8926174496644296
+    }
+  ],
+  "leakage": [
+    {
+      "setup": "correct: time split, point-in-time features",
+      "note": "what you can expect in production",
+      "precision": 0.89419795221843,
+      "recall": 0.7464387464387464,
+      "f1": 0.813664596273292,
+      "pr_auc": 0.8743135827514124
+    },
+    {
+      "setup": "leak 1: + has_chargeback feature",
+      "note": "chargebacks arrive 5-40 days later; not available when deciding",
+      "precision": 0.9487951807228916,
+      "recall": 0.8974358974358975,
+      "f1": 0.9224011713030748,
+      "pr_auc": 0.9507616736422874
+    },
+    {
+      "setup": "leak 2: random row split",
+      "note": "future rows of the same account/device in training",
+      "precision": 0.8807947019867549,
+      "recall": 0.8664495114006515,
+      "f1": 0.8735632183908046,
+      "pr_auc": 0.9391848355339828
+    }
+  ]
+}
